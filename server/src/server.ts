@@ -5,6 +5,7 @@ import {GameSessionManager} from "./gameSessions";
 import {handleMessage, ClientContext} from "./messageHandler";
 import logger from "./logger";
 import mongoose from "mongoose";
+import {ChallengeSessionManager} from "./challenge/challengeManager";
 
 const wss = new WebSocketServer({host: "0.0.0.0", port: 2025});
 logger.info("WebSocket server is running on ws://0.0.0.0:2025");
@@ -44,8 +45,12 @@ wss.on("connection", (ws: WebSocket) => {
         logger.info(`Connection closed for user ${context.currentUser?.name}. Code: ${error}`);
         if (context.currentGameSessionId && context.currentUser) {
             const session = GameSessionManager.getSession(context.currentGameSessionId);
+            const challengeSession = ChallengeSessionManager.getSession(context.currentChallengeSessionId);
             if (session) {
                 session.handlePlayerDeparture(context.currentUser.name);
+            }
+            if (challengeSession) {
+                ChallengeSessionManager.endSession(challengeSession.id);
             }
         }
     });
