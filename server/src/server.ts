@@ -45,13 +45,12 @@ wss.on("connection", (ws: WebSocket) => {
         logger.info(`Connection closed for user ${context.currentUser?.name}. Code: ${error}`);
         if (context.currentGameSessionId && context.currentUser) {
             const session = GameSessionManager.getSession(context.currentGameSessionId);
-            const challengeSession = ChallengeSessionManager.getSession(context.currentChallengeSessionId);
             if (session) {
                 session.handlePlayerDeparture(context.currentUser.name);
             }
-            if (challengeSession) {
-                ChallengeSessionManager.endSession(challengeSession.id);
-            }
+        }
+        if (context.currentChallengeSessionId) {
+            ChallengeSessionManager.endSession(context.currentChallengeSessionId);
         }
     });
 
