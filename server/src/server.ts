@@ -5,6 +5,7 @@ import {GameSessionManager} from "./gameSessions";
 import {handleMessage, ClientContext} from "./messageHandler";
 import logger from "./logger";
 import mongoose from "mongoose";
+import {ChallengeSessionManager} from "./challenge/challengeManager";
 
 const wss = new WebSocketServer({host: "0.0.0.0", port: 2025});
 logger.info("WebSocket server is running on ws://0.0.0.0:2025");
@@ -47,6 +48,9 @@ wss.on("connection", (ws: WebSocket) => {
             if (session) {
                 session.handlePlayerDeparture(context.currentUser.name);
             }
+        }
+        if (context.currentChallengeSessionId) {
+            ChallengeSessionManager.endSession(context.currentChallengeSessionId);
         }
     });
 
