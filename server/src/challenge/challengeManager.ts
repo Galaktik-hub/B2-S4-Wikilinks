@@ -18,7 +18,7 @@ interface Leaderboard {
  */
 export class ChallengeSession {
     public id: string;
-    player: Player;
+    private player: Player;
     private startArticle: string = "";
     private targetArticleId: string = "";
     private targetArticle: string = "";
